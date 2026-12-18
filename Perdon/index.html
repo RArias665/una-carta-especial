@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211c26">
+  <title>Una carta especial ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #51434a;
+      --muted: #927f83;
+      --rose: #a87582;
+      --paper: #f4ece4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; padding: 34px 16px;
+      display: grid; place-items: center; overflow-x: hidden;
+      color: #f1e5e5; font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 16% 15%, rgba(150,105,126,.25), transparent 38%),
+        radial-gradient(ellipse at 88% 78%, rgba(105,89,124,.22), transparent 40%),
+        linear-gradient(145deg,#19171e 0%,#29212b 54%,#1b1a22 100%);
+    }
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.42;
+      background-image:
+        radial-gradient(1px 1px at 12% 19%,#f4dfe0 60%,transparent),
+        radial-gradient(1px 1px at 79% 17%,#f4dfe0 60%,transparent),
+        radial-gradient(1.5px 1.5px at 88% 70%,#f4dfe0 60%,transparent),
+        radial-gradient(1px 1px at 24% 82%,#f4dfe0 60%,transparent),
+        radial-gradient(1px 1px at 55% 43%,#f4dfe0 60%,transparent),
+        radial-gradient(1px 1px at 43% 9%,#f4dfe0 60%,transparent);
+    }
+    .glow {
+      position:fixed; width:280px; height:280px; border-radius:50%;
+      filter:blur(90px); opacity:.13; pointer-events:none;
+      background:#c58c9a; left:-120px; bottom:5%;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .glow.two { left:auto; right:-150px; top:4%; background:#8c789e; animation-delay:-5s; }
+    @keyframes drift { to { transform:translate(45px,-35px) scale(1.15); } }
+
+    /* ==================== PANTALLA INICIAL: SOBRE CERRADO ==================== */
+    .envelope-stage {
+      width: min(100%, 380px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.7s ease, transform 0.85s cubic-bezier(.22,1,.36,1);
+    }
+    .envelope-stage.exit {
+      opacity: 0;
+      transform: scale(1.12) translateY(-18px);
+      pointer-events: none;
+    }
+    .env-eyebrow {
+      color: #c8a8ae;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      font-size: 10px;
+      margin: 0 0 22px;
+      opacity: 0;
+      animation: fadeUp 0.9s .15s forwards;
+    }
+    .envelope-btn {
+      position: relative;
+      width: min(330px, 88vw);
+      height: 215px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      perspective: 1100px;
+      -webkit-tap-highlight-color: transparent;
+      animation: floatEnv 4s ease-in-out infinite;
+    }
+    @keyframes floatEnv {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .envelope-btn.opening {
+      animation: none;
+    }
+    .env-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #e5d4ca 0%, #d4bec0 100%);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48), 0 4px 14px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+    /* Hoja interna que sube al abrir */
+    .env-letter-slip {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 12px;
+      height: 82%;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #faf4ed 0%, #f1e5dc 100%);
+      border: 1px solid rgba(157, 112, 122, 0.22);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: #6b535b;
+      box-shadow: 0 4px 16px rgba(60, 38, 45, 0.14);
+      transform: translateY(0);
+      transition: transform 0.85s cubic-bezier(.22, 1, .36, 1) 0.28s;
+      z-index: 2;
+    }
+    .env-slip-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #7d5d67;
+      margin-bottom: 6px;
+    }
+    .env-slip-lines {
+      width: 68%;
+      height: 1px;
+      background: rgba(157, 112, 122, 0.28);
+      box-shadow: 0 8px 0 rgba(157, 112, 122, 0.2), 0 16px 0 rgba(157, 112, 122, 0.15);
+    }
+    .envelope-btn.opening .env-letter-slip {
+      transform: translateY(-62px);
+    }
+    /* Bolsillo frontal del sobre */
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .env-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #f5ebe3 0%, #e7d7cf 100%);
+      clip-path: polygon(0 18%, 50% 62%, 100% 18%, 100% 100%, 0 100%);
+    }
+    .env-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(168,117,130,0.12));
+      clip-path: polygon(0 100%, 50% 56%, 100% 100%);
+    }
+    .env-to {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      font-family: "Caveat", cursive;
+      font-size: 25px;
+      color: #6b525a;
+      letter-spacing: 0.01em;
+    }
+    /* Solapa superior con giro 3D */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(.4, 0, .2, 1);
+      pointer-events: none;
+    }
+    .env-flap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(180deg, #faf2eb 0%, #eadad2 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 4px 6px rgba(65, 42, 50, 0.14));
+    }
+    .envelope-btn.opening .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    /* Sello de lacre en el centro */
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #c48c9a 0%, #9b6473 72%, #7d4d5b 100%);
+      box-shadow: 0 6px 16px rgba(66, 36, 46, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255, 238, 240, 0.35);
+      display: grid;
+      place-items: center;
+      color: #fdf5f6;
+      font-size: 18px;
+      transition: transform 0.4s ease, opacity 0.35s ease;
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+    .envelope-btn.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      animation: none;
+    }
+    .env-hint {
+      margin: 22px 0 0;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #cbb0b5;
+      opacity: 0;
+      animation: fadeUp 0.9s .35s forwards;
+    }
+
+    /* ==================== TU CARTA ORIGINAL ==================== */
+    .wrap { width:min(100%, 650px); position:relative; z-index:1; }
+    .wrap.hidden { display: none; }
+    .eyebrow {
+      text-align:center; color:#c8a8ae; letter-spacing:.24em;
+      text-transform:uppercase; font-size:10px; margin:0 0 18px;
+      opacity:0; animation: fadeUp 1s .15s forwards;
+    }
+    .paper {
+      position:relative; overflow:hidden; isolation:isolate;
+      padding:clamp(26px,6vw,54px);
+      border:1px solid rgba(255,255,255,.48);
+      border-radius:5px 5px 20px 20px;
+      color:var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.8),transparent 45%),
+        linear-gradient(145deg,#f8f0e8 0%,#eee1d8 100%);
+      box-shadow:0 35px 100px rgba(0,0,0,.42), 0 5px 16px rgba(0,0,0,.12);
+      opacity:0; transform:translateY(32px) rotateX(7deg) scale(.97);
+      transform-origin:top center;
+      animation: paperOpen 1.25s cubic-bezier(.2,.75,.25,1) .2s forwards;
+    }
+    .paper::before {
+      content:""; position:absolute; inset:12px;
+      border:1px solid rgba(157,112,122,.17); pointer-events:none;
+      border-radius:2px;
+    }
+    .paper::after {
+      content:""; position:absolute; width:220px; height:220px;
+      right:-100px; top:-120px; border-radius:50%;
+      background:rgba(190,143,149,.10); filter:blur(18px); z-index:-1;
+    }
+    @keyframes paperOpen {
+      0% { opacity:0; transform:translateY(32px) rotateX(7deg) scale(.97); }
+      65% { opacity:1; transform:translateY(-4px) rotateX(0) scale(1.005); }
+      100% { opacity:1; transform:translateY(0) rotateX(0) scale(1); }
+    }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .topline {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:14px; padding-bottom:20px;
+      border-bottom:1px solid rgba(150,111,119,.23);
+    }
+    .small-mark { font-family:"Caveat",cursive; font-size:23px; color:#986d79; }
+    .date-mark { color:#a28d8c; font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+    .heading { text-align:center; padding:35px 0 22px; }
+    .heart { color:#ad7b87; font-size:19px; display:block; margin-bottom:12px; opacity:.9; }
+    h1 {
+      font-family:"Playfair Display",serif; font-weight:500;
+      font-size:clamp(30px,6vw,43px); line-height:1.18;
+      letter-spacing:-.035em; color:#59454d; margin:0;
+    }
+    .subtitle {
+      color:#a18488; font-family:"Playfair Display",serif;
+      font-style:italic; font-size:15px; margin:12px 0 0;
+    }
+    .letter {
+      max-width:490px; margin:0 auto; min-height:210px;
+      font-family:"Caveat",cursive; font-size:clamp(21px,4vw,25px);
+      line-height:1.55; color:#66545a; white-space:pre-wrap;
+    }
+    .letter p { margin:0 0 14px; }
+    .caret {
+      display:inline-block; width:1px; height:1em; margin-left:2px;
+      background:#a87582; vertical-align:-.12em; animation: blink 1s steps(2) infinite;
+    }
+    @keyframes blink { 50% { opacity:0; } }
+    .signature {
+      text-align:right; margin:24px 2px 0; color:#936b78;
+      font-family:"Caveat",cursive; font-size:27px;
+      opacity:0; transform:translateY(8px); transition:opacity .8s, transform .8s;
+    }
+    .signature.show { opacity:1; transform:translateY(0); }
+    .divider {
+      display:flex; align-items:center; gap:14px; margin:30px 0 23px;
+      color:#b18b91; font-size:12px; letter-spacing:.18em;
+    }
+    .divider::before,.divider::after { content:""; height:1px; flex:1; background:rgba(150,111,119,.25); }
+    .memory-title {
+      text-align:center; font-family:"Playfair Display",serif;
+      font-size:20px; font-weight:500; color:#70565f; margin:0 0 7px;
+    }
+    .memory-note { text-align:center; color:#a18b8c; font-size:12px; margin:0 0 18px; }
+    .video-frame {
+      position:relative; width:min(100%,340px); margin:0 auto;
+      overflow:hidden; border-radius:12px; background:#201c24;
+      border:5px solid rgba(255,255,255,.68);
+      box-shadow:0 14px 32px rgba(70,45,53,.18);
+      opacity:0; transform:translateY(16px);
+      transition:opacity 1s ease, transform 1s ease;
+    }
+    .video-frame.show { opacity:1; transform:translateY(0); }
+    video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #201c24;
+}
+    .video-fallback {
+      padding:26px 18px; text-align:center; color:#e8d6d7;
+      font-family:"Playfair Display",serif; font-size:14px;
+    }
+    .footer {
+      text-align:center; margin:24px 0 0; color:#a48a8e;
+      font-family:"Playfair Display",serif; font-style:italic; font-size:13px;
+    }
+    @media(max-width:480px) {
+      body { padding:24px 12px; }
+      .paper { padding:27px 23px 30px; }
+      .letter { min-height:245px; }
+      .topline { padding-bottom:15px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div><div class="glow two"></div>
+
+  <!-- ==================== PORTADA: SOBRE CERRADO ==================== -->
+  <section class="envelope-stage" id="envelopeStage">
+    <p class="env-eyebrow">tienes una carta</p>
+
+    <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="Abrir carta para Pau">
+      <div class="env-back">
+        <div class="env-letter-slip">
+          <span class="env-slip-title">Mi niña de ojos hermosos...</span>
+          <div class="env-slip-lines"></div>
+        </div>
+      </div>
+      <div class="env-pocket"></div>
+      <span class="env-to">Para Pau ♡</span>
+      <div class="env-flap"></div>
+      <div class="wax-seal">♡</div>
+    </button>
+
+    <p class="env-hint">Toca el sobre</p>
+  </section>
+
+  <!-- ==================== CARTA COMPLETA ==================== -->
+  <main class="wrap hidden" id="letterWrap">
+    <p class="eyebrow"></p>
+    <article class="paper">
+      <header class="topline">
+        <span class="small-mark">para Pau ♡</span>
+        <span class="date-mark">R&P</span>
+      </header>
+
+      <div class="heading">
+        <span class="heart">♡</span>
+        <h1>Mi niña de ojos hermosos</h1>
+        <p class="subtitle">(Leelo con calma)</p>
+      </div>
+
+      <div class="letter" id="letter" aria-live="polite"></div>
+      <div class="signature" id="signature">Con todo mi amor,<br>Rodrigo ♡</div>
+
+      <div class="divider">♡</div>
+      <h2 class="memory-title">Una cosa más</h2>
+      <p class="memory-note">Al escucharla siempre me hará pensar en ti y en lo bonito que es tenerte en mi vida</p>
+
+      <div class="video-frame" id="videoFrame">
+        <video id="memoryVideo" controls playsinline preload="metadata" poster="">
+          <source src="thestrokespau.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este video.
+        </video>
+      </div>
+      <p class="footer">Eres lo que más amo♡</p>
+    </article>
+  </main>
+
+  <script>
+
+
+const paragraphs = [
+  `Pau, amor:`,
+
+  `Quería escribirte esta carta porque hay cosas que llevo pensando y que me gustaría poder decirte de una manera especial. Quizás algunas ya te las he dicho antes y otras no tanto, pero quiero que tengas la oportunidad de leerlas y que sepas lo que realmente quiero transmitirte.`,
+
+  `Lo primero que quiero decirte es que me perdones por las veces en las que no he sabido hacer las cosas de la mejor manera. Sé que no siempre soy el mejor novio. A veces puedo ser menos atento de lo que debería o pasar por alto cosas que merecían un poco más de atención. No te digo esto para justificarme, sino porque soy consciente de que también tengo cosas que aprender y quiero hacerlo bien contigo. No quiero quedarme solamente con reconocerlo, también quiero demostrarte que puedo mejorar.`,
+
+  `Pero tampoco quería que esta carta fuera únicamente para hablar de mis errores, porque hay otras cosas que quiero decirte.`,
+
+  `Pau mi amor, en verdad me hace muy feliz tenerte en mi vida. Me gusta saber que estás ahí y compartir mis días contigo, contarte cualquier cosa que me pase y escuchar todo lo que tengas para contarme. Me gusta nuestra manera de ser, las cosas que compartimos y esos momentos que quizás para alguien más no tendrían nada de especial, pero que para mí terminan siendo recuerdos que guardo con mucho cariño. Me gusta que seas tú con quien puedo pasar todas esas cosas.`,
+
+  `A veces me pongo a pensar en todo lo que hemos vivido desde que empezamos a conocernos y me resulta bonito ver cuánto hemos compartido juntos. Hemos tenido tantos momentos, tantas conversaciones y tantas experiencias que forman parte de nuestra historia. Y si algo me alegra es saber que todavía nos quedan muchas cosas por vivir. Quiero ser ese compañero, que comparta en todos tus días y estar presente en todos esos momentos que todavía no han llegado.`,
+
+  `También quiero que sepas que te admiro y que hay muchas cosas de ti que me encantan. Tu forma de ser, tu manera de ver las cosas y hasta esos pequeños detalles que te hacen ser tú. No quiero que pienses que porque a veces no encuentro las palabras para expresarlo significa que no lo pienso. Me encanta tenerte como mi novia, mi futura esposa (de verte en el altar con tu velo) , la madre de mis hijos y me siento muy afortunado de poder llamarte mi amor.`,
+
+  `No sé qué nos tendrá preparado el tiempo, pero sí sé que hoy tengo todas las ganas de seguir compartiendo mi vida contigo. Quiero que sigamos teniendo planes, que nos riamos por cualquier tontería que hagamos, que tengamos nuestras propias historias y que cuando miremos hacia atrás, podamos recordar con una sonrisa todas las cosas que vivimos juntos. Son muchas las cosas que imagino contigo y que podamos ir cumpliéndolas.`,
+
+  `Y quiero seguir poniendo de mi parte para que estemos bien. Lo tarado tal vez no se me pueda quitar, pero sé que puedo ser mejor y porque tú eres alguien con quien vale la pena hacerlo. Quiero que sigamos disfrutando de lo nuestro, que nunca nos falten motivos para sonreír y que podamos sentirnos orgullosos de todo lo que vamos construyendo.`,
+
+  `Por último, Pau, quiero volver a pedirte perdón por aquello en lo que pude fallar. Sé que las palabras por sí solas no hacen las cosas diferentes, pero quería que supieras que lo digo de corazón. Gracias por estar en mi vida y por todos los momentos que me has regalado. No quiero dejar de demostrarte lo muxo que te amo ni perder de vista lo afortunado que soy de tenerte.`,
+
+  `Si hay algo que quiero es seguir compartiendo esta vida contigo, seguir creciendo contigo, seguir haciendo recuerdos y tener muchas más historias que algún día podamos contar. No importa cuántas páginas tenga que escribir, siempre voy a encontrar algo más que decirte sobre lo tanto que te amo. ❤️`
+];
+
+
+    const envelopeStage = document.getElementById("envelopeStage");
+    const envelopeBtn = document.getElementById("envelopeBtn");
+    const letterWrap = document.getElementById("letterWrap");
+
+    const target = document.getElementById("letter");
+    const signature = document.getElementById("signature");
+    const videoFrame = document.getElementById("videoFrame");
+    const fullText = paragraphs.join("\n\n");
+    let index = 0;
+    let opened = false;
+
+    const caret = document.createElement("span");
+    caret.className = "caret";
+
+    function thirtyFive() { return 34; }
+
+    function typeNext() {
+      if (index < fullText.length) {
+        caret.insertAdjacentText("beforebegin", fullText[index]);
+        index++;
+        const ch = fullText[index - 1];
+        const delay = ch === "." || ch === "," ? 230 : ch === "\n" ? 300 : thirtyFive();
+        setTimeout(typeNext, delay);
+      } else {
+        caret.remove();
+        signature.classList.add("show");
+        setTimeout(() => videoFrame.classList.add("show"), 650);
+      }
+    }
+
+    envelopeBtn.addEventListener("click", () => {
+      if (opened) return;
+      opened = true;
+
+      // 1. Abre la solapa 3D y asoma la carta
+      envelopeBtn.classList.add("opening");
+
+      // 2. Desvanece el sobre hacia arriba y despliega tu carta
+      setTimeout(() => {
+        envelopeStage.classList.add("exit");
+
+        setTimeout(() => {
+          envelopeStage.style.display = "none";
+          letterWrap.classList.remove("hidden");
+          target.appendChild(caret);
+          setTimeout(typeNext, 950);
+        }, 620);
+      }, 850);
+    });
+  </script>
+</body>
+</html>
